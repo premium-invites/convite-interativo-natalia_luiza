@@ -17,20 +17,20 @@
    =========================================================================== */
 window.CONFIG = {
   // 1. IDENTIDADE DO EVENTO
-  nome: "Nome da Cliente",
-  idade: "XV",
-  dataEvento: "2027-07-03T19:30:00-03:00", // ISO com fuso do local do evento
-  local: "Nome do espaço",
+  nome: "Natalia & Luiza",
+  idade: "XVII - XV",
+  dataEvento: "2027-03-06T19:00:00-03:00", // ISO com fuso do local do evento
+  local: "Mist eventos Curitiba",
 
   // 2. CONTATOS E LINKS (substituir os exemplos, não reutilizar dados de clientes)
   whatsapp: {
-    numero: "", // DDI + DDD + número, APENAS DÍGITOS, ex.: 5588999999999
-    mensagem: "Olá! Gostaria de confirmar minha presença."
+    numero: "41987498531", // DDI + DDD + número, APENAS DÍGITOS, ex.: 5588999999999
+    mensagem: "Olá! Gostaria de confirmar minha presença no aniversário da Natalia & Luiza."
   },
-  mapa: "", // URL completa do Google Maps
+  mapa: "https://maps.app.goo.gl/6dVEWiUu174aRGTd8?g_st=aw", // URL completa do Google Maps
   contatoStudio: {
-    numero: "", // WhatsApp do estúdio para o pop-up Info
-    mensagem: "Olá! Quero conhecer os convites da Premium Invites."
+    numero: "+5588988692212", // WhatsApp do estúdio para o pop-up Info
+    mensagem: "Olá! Vim pelo convite da Natalia & Luiza e gostaria de conhecer os convites da Premium Invites."
   },
   album: {
     ativo: false, // true APENAS quando o álbum tiver sido contratado
@@ -63,15 +63,15 @@ window.CONFIG = {
   // INFO é SEMPRE ATIVO por padrão e não precisa estar aqui.
   funcionalidades: {
     carta: true,
-    video: false,       // requer assets/video.mp4
-    musica: false,      // requer assets/musica.m4a ou MP3 real (ver AUDIO-IPHONE.md)
+    video: true,       // requer assets/video.mp4
+    musica: true,      // requer assets/musica.m4a ou MP3 real (ver AUDIO-IPHONE.md)
     confirmar: true,
     localizacao: true,
     manual: true,
     dresscode: true,
     presentes: true,
     contagem: false,
-    pix: false
+    pix: true
   },
 
   // 5. ARQUIVOS DAS ARTES (troque-os preservando os nomes para facilitar)
@@ -128,6 +128,11 @@ window.CONFIG = {
     tela: "presentes", // "presentes" ou "principal"
     texto: "Copiar chave Pix"
   },
+   pix: {
+    chave: "", // somente se funcionalidade pix estiver ativa
+    tela: "presentes", // "presentes" ou "principal"
+    texto: "Copiar chave Pix"
+  },
 
   // 9. MÚSICA E VÍDEO
   midia: {
@@ -150,6 +155,7 @@ window.CONFIG = {
     album: {left:38,top:80,width:24,height:13.5},
     info: {left:44,top:91,width:12,height:6.75},
     pix: {left:23,top:80,width:54,height:7},
+    pix: {left:23,top:40,width:54,height:7},
     voltarManual: {left:22,top:88,width:56,height:7},
     voltarDress: {left:22,top:88,width:56,height:7},
     voltarPresentes: {left:22,top:88,width:56,height:7},
@@ -180,6 +186,7 @@ window.CONFIG = {
     manual: "invisivel",
     album: "invisivel",
     info: "invisivel",      // Sempre clicável
+    pix: "invisivel",
     pix: "invisivel",
     voltarManual: "invisivel",
     voltarDress: "invisivel",
