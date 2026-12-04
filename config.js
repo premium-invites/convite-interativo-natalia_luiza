@@ -126,13 +126,13 @@ window.CONFIG = {
   // Preencha pix.chave e pix2.chave. Ajuste cada área pelo editor ?editor=1.
   // funcionalidades.pix controla os dois; pix2.ativo permite desligar só o segundo.
   pix: {
-    chave: "", // somente se funcionalidade pix estiver ativa
+    chave: "12683378971", // somente se funcionalidade pix estiver ativa
     tela: "presentes", // "presentes" ou "principal"
     texto: "Copiar chave Pix"
   },
   pix2: {
     ativo: true, // false oculta somente o segundo botão
-    chave: "", // segunda chave Pix; preencha com a chave correta
+    chave: "12683382901", // segunda chave Pix; preencha com a chave correta
     tela: "presentes", // "presentes" ou "principal"
     texto: "Copiar segunda chave Pix"
   },
