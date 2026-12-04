@@ -122,16 +122,19 @@ window.CONFIG = {
     corTexto: "#ffffff"
   },
 
-  // 8. PIX (botão em tela de presentes ou na página principal)
+  // 8. PIX — duas chaves independentes (não repetir o nome "pix")
+  // Preencha pix.chave e pix2.chave. Ajuste cada área pelo editor ?editor=1.
+  // funcionalidades.pix controla os dois; pix2.ativo permite desligar só o segundo.
   pix: {
     chave: "", // somente se funcionalidade pix estiver ativa
     tela: "presentes", // "presentes" ou "principal"
     texto: "Copiar chave Pix"
   },
-   pix: {
-    chave: "", // somente se funcionalidade pix estiver ativa
+  pix2: {
+    ativo: true, // false oculta somente o segundo botão
+    chave: "", // segunda chave Pix; preencha com a chave correta
     tela: "presentes", // "presentes" ou "principal"
-    texto: "Copiar chave Pix"
+    texto: "Copiar segunda chave Pix"
   },
 
   // 9. MÚSICA E VÍDEO
@@ -155,7 +158,7 @@ window.CONFIG = {
     album: {left:38,top:80,width:24,height:13.5},
     info: {left:44,top:91,width:12,height:6.75},
     pix: {left:23,top:80,width:54,height:7},
-    pix: {left:23,top:40,width:54,height:7},
+    pix2: {left:23,top:40,width:54,height:7},
     voltarManual: {left:22,top:88,width:56,height:7},
     voltarDress: {left:22,top:88,width:56,height:7},
     voltarPresentes: {left:22,top:88,width:56,height:7},
@@ -187,7 +190,7 @@ window.CONFIG = {
     album: "invisivel",
     info: "invisivel",      // Sempre clicável
     pix: "invisivel",
-    pix: "invisivel",
+    pix2: "invisivel",
     voltarManual: "invisivel",
     voltarDress: "invisivel",
     voltarPresentes: "invisivel",
@@ -209,3 +212,4 @@ window.CONFIG = {
     pularVideo: "Pular vídeo"
   }
 };
+

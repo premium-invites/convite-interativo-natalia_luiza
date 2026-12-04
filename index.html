@@ -125,11 +125,11 @@
     const q=s=>document.querySelector(s), stage=q('#stage'), main=q('#mainAreas');
     const F=C.funcionalidades||{}, T=C.textos||{}, H=C.hotspots||{};
     const mainKeys=['confirm','map','gift','dress','manual','album'];
-    const areaNames={confirm:'Confirmar presença',map:'Localização',gift:'Presentes',dress:'Dress code',manual:'Manual do convidado',album:'Álbum',info:'Informações (i)',pix:'Copiar Pix',voltarManual:'Voltar (Manual)',voltarDress:'Voltar (Dress code)',voltarPresentes:'Voltar (Presentes)',contatoInfo:'Contato (Info)',fecharInfo:'Fechar Info'};
+    const areaNames={confirm:'Confirmar presença',map:'Localização',gift:'Presentes',dress:'Dress code',manual:'Manual do convidado',album:'Álbum',info:'Informações (i)',pix:'Copiar Pix 1',pix2:'Copiar Pix 2',voltarManual:'Voltar (Manual)',voltarDress:'Voltar (Dress code)',voltarPresentes:'Voltar (Presentes)',contatoInfo:'Contato (Info)',fecharInfo:'Fechar Info'};
     function defaultAppearance(key){
       if(mainKeys.includes(key))return C.principal?.estiloBotoes==='invisivel'?'invisivel':'glass';
       if(key==='info')return C.principal?.infoEstilo==='invisivel'?'invisivel':'glass';
-      if(key==='pix')return C.botoesNasArtes?.mostrarPix===false?'invisivel':'utilitario';
+      if(key==='pix'||key==='pix2')return C.botoesNasArtes?.mostrarPix===false?'invisivel':'utilitario';
       if(key.startsWith('voltar'))return C.botoesNasArtes?.mostrarVoltar===false?'invisivel':'utilitario';
       if(key==='contatoInfo')return C.botoesNasArtes?.mostrarContatoInfo===true?'utilitario':'invisivel';
       if(key==='fecharInfo')return C.botoesNasArtes?.mostrarFecharInfo===false?'invisivel':'glass';
@@ -152,7 +152,7 @@
     let current='carta',audioEnabled=false,videoPlaying=false,drag=null;
     const icons={confirm:'✓',map:'⌖',manual:'☰',dress:'✧',gift:'♢',album:'▤',info:'i',pix:'⧉'};
     const labels={confirm:T.confirmar||'Confirmar presença',map:T.localizacao||'Localização',manual:T.manual||'Manual',dress:T.dresscode||'Dress code',gift:T.presentes||'Presentes',album:T.album||'Álbum',info:'Info',pix:C.pix?.texto||'Copiar Pix'};
-    const actions={confirm:()=>C.confirmacao?.usarListaSupabase?window.PremiumRSVP.open():openWhatsApp(C.whatsapp),map:()=>openURL(C.mapa),manual:()=>show('manual'),dress:()=>show('dresscode'),gift:()=>show('presentes'),album:()=>openURL(C.album?.link||'album/'),info:()=>openInfo(),pix:()=>copyPix(),voltarManual:()=>show('principal'),voltarDress:()=>show('principal'),voltarPresentes:()=>show('principal'),contatoInfo:()=>openWhatsApp(C.contatoStudio),fecharInfo:()=>closeInfo()};
+    const actions={confirm:()=>C.confirmacao?.usarListaSupabase?window.PremiumRSVP.open():openWhatsApp(C.whatsapp),map:()=>openURL(C.mapa),manual:()=>show('manual'),dress:()=>show('dresscode'),gift:()=>show('presentes'),album:()=>openURL(C.album?.link||'album/'),info:()=>openInfo(),pix:()=>copyPix('pix'),pix2:()=>copyPix('pix2'),voltarManual:()=>show('principal'),voltarDress:()=>show('principal'),voltarPresentes:()=>show('principal'),contatoInfo:()=>openWhatsApp(C.contatoStudio),fecharInfo:()=>closeInfo()};
     document.title=`Convite ${C.nome||'Especial'} | Premium Invites`;
     const root=document.documentElement.style;
     for(const [name,val] of Object.entries({fundo:C.tema?.corFundo,destaque:C.tema?.corDestaque,texto:C.tema?.corTexto,vidro:C.tema?.vidro,borda:C.tema?.bordaVidro}))if(val)root.setProperty('--'+name,val);
@@ -163,7 +163,7 @@
     q('#coverPrompt').textContent=T.abrir||'Toque para abrir';q('#skipVideo').textContent=T.pularVideo||'Pular vídeo';
     if(F.musica&&C.artes?.musica){music.src=C.artes.musica;q('#musicControl').style.display='grid'}
     const video=q('#openingVideo');if(F.video&&C.artes?.video){video.src=C.artes.video;video.muted=C.midia?.videoMudo!==false;video.defaultMuted=video.muted;video.playsInline=true;video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');if(video.muted)video.setAttribute('muted','');q('#skipVideo').hidden=C.midia?.mostrarPularVideo===false}
-    const defaultPos={confirm:{left:8,top:62,width:24,height:13.5},map:{left:38,top:62,width:24,height:13.5},gift:{left:68,top:62,width:24,height:13.5},dress:{left:23,top:77,width:24,height:13.5},manual:{left:53,top:77,width:24,height:13.5},info:{left:44,top:91,width:12,height:6.75},album:{left:38,top:80,width:24,height:13.5},pix:{left:23,top:80,width:54,height:7},voltarManual:{left:22,top:88,width:56,height:7},voltarDress:{left:22,top:88,width:56,height:7},voltarPresentes:{left:22,top:88,width:56,height:7},contatoInfo:{left:17,top:78,width:66,height:10},fecharInfo:{left:84,top:3,width:12,height:9},contador:{left:20,top:46,width:60,height:9}};
+    const defaultPos={confirm:{left:8,top:62,width:24,height:13.5},map:{left:38,top:62,width:24,height:13.5},gift:{left:68,top:62,width:24,height:13.5},dress:{left:23,top:77,width:24,height:13.5},manual:{left:53,top:77,width:24,height:13.5},info:{left:44,top:91,width:12,height:6.75},album:{left:38,top:80,width:24,height:13.5},pix:{left:23,top:80,width:54,height:7},pix2:{left:23,top:40,width:54,height:7},voltarManual:{left:22,top:88,width:56,height:7},voltarDress:{left:22,top:88,width:56,height:7},voltarPresentes:{left:22,top:88,width:56,height:7},contatoInfo:{left:17,top:78,width:66,height:10},fecharInfo:{left:84,top:3,width:12,height:9},contador:{left:20,top:46,width:60,height:9}};
     const places=JSON.parse(JSON.stringify({...defaultPos,...H}));
     const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
     const pos=(el,key)=>{const p=places[key]||defaultPos[key];if(!p)return;for(const v of ['left','top','width','height'])el.style[v]=Number(p[v])+'%'};
@@ -171,7 +171,7 @@
     function safeURL(url){if(typeof url!=='string'||!url.trim())return null;try{const u=new URL(url,location.href);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}}
     function openURL(url){const safe=safeURL(url);if(!safe){toast('Link ainda não configurado no config.js');return}window.open(safe,'_blank','noopener,noreferrer')}
     function openWhatsApp(data){const number=String(data?.numero||'').replace(/\D/g,'');if(number.length<10){toast('WhatsApp ainda não configurado no config.js');return}openURL('https://wa.me/'+number+'?text='+encodeURIComponent(data?.mensagem||''))}
-    async function copyPix(){const key=C.pix?.chave?.trim();if(!key){toast('Chave Pix não configurada');return}try{await navigator.clipboard.writeText(key);toast('Chave Pix copiada!')}catch{const t=document.createElement('textarea');t.value=key;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Chave Pix copiada!')}}
+    async function copyPix(configKey='pix'){const key=C[configKey]?.chave?.trim();if(!key){toast('Chave Pix não configurada');return}try{await navigator.clipboard.writeText(key);toast('Chave Pix copiada!')}catch{const t=document.createElement('textarea');t.value=key;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Chave Pix copiada!')}}
     function toast(message){let n=document.querySelector('.notice');if(n)n.remove();n=document.createElement('div');n.className='notice';n.textContent=message;stage.appendChild(n);setTimeout(()=>n.remove(),3000)}
     function show(id){if(edit&&current!==id)closeInfo();for(const s of document.querySelectorAll('.screen'))s.classList.toggle('active',s.id===id);current=id;videoPlaying=id==='videoScreen';if(!videoPlaying)video.pause()}
     function openInfo(){q('#infoScrim').classList.add('open');q('#infoDismiss').focus()}
@@ -265,11 +265,17 @@
     // "manual" preserva exatamente os hotspots salvos em config.js.
     if(C.principal?.layout==='automatico')automaticPositions(active);
     for(const key of active)makeArea(key,main,{label:labels[key],symbol:icons[key]});
-    if(flags.pix&&C.pix?.tela==='principal')makeArea('pix',main,{label:C.pix?.texto||'Copiar chave Pix'});
+    // Cada Pix tem configuração, ação, posição e aparência próprias.
+    // Sem pix2 no config.js, o convite continua funcionando com um único Pix.
+    for(const key of ['pix','pix2']){
+      const data=C[key];
+      if(!flags.pix||!data||data.ativo===false)continue;
+      const parent=data.tela==='principal'?main:data.tela==='presentes'&&flags.presentes?q('#giftAreas'):null;
+      if(parent)makeArea(key,parent,{label:data.texto||'Copiar chave Pix'});
+    }
     makeArea('info',main,{label:'Informações',symbol:'i',cls:'info-button'});
     const addBack=(id,key)=>makeArea(key,q('#'+id+'Areas'),{label:T.voltar||'Voltar'});
     for(const [name,key,enabled] of [['manual','voltarManual',flags.manual],['dress','voltarDress',flags.dresscode],['gift','voltarPresentes',flags.presentes]])if(enabled)addBack(name,key);
-    if(flags.pix&&C.pix?.tela==='presentes'&&flags.presentes)makeArea('pix',q('#giftAreas'),{label:C.pix?.texto||'Copiar chave Pix'});
     makeArea('contatoInfo',q('#infoAreas'),{label:'Falar com o estúdio'});
     const infoDismiss=q('#infoDismiss');
     registerArea(infoDismiss,'fecharInfo');
@@ -364,3 +370,4 @@
   </script>
 </body>
 </html>
+
