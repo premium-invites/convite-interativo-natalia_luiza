@@ -11,7 +11,7 @@
 --
 DO $album_premium$
 DECLARE
-  v_evento text := 'natalia_luisa-06-03-2027'; -- <<<<<<<<<<<<<<<< EDITE SÓ AQUI
+  v_evento text := 'natalia-luisa-06-03-2027'; -- <<<<<<<<<<<<<<<< EDITE SÓ AQUI
   v_nome text;
   v_comando text;
 BEGIN
