@@ -149,31 +149,107 @@ window.CONFIG = {
   // funcionalidades ativas. Com layout manual, vale o que está abaixo.
   // O editor ?editor=1 permite ARRASTAR e REDIMENSIONAR, depois COPIAR O CÓDIGO.
   // Nenhuma destas posições precisa ser alterada para os botões Glass automáticos.
-  hotspots: {
-    confirm: {left:8,top:62,width:24,height:13.5},
-    map: {left:38,top:62,width:24,height:13.5},
-    gift: {left:68,top:62,width:24,height:13.5},
-    dress: {left:23,top:77,width:24,height:13.5},
-    manual: {left:53,top:77,width:24,height:13.5},
-    album: {left:38,top:80,width:24,height:13.5},
-    info: {left:44,top:91,width:12,height:6.75},
-    pix: {left:23,top:80,width:54,height:7},
-    pix2: {left:23,top:40,width:54,height:7},
-    voltarManual: {left:22,top:88,width:56,height:7},
-    voltarDress: {left:22,top:88,width:56,height:7},
-    voltarPresentes: {left:22,top:88,width:56,height:7},
-    contatoInfo: {left:17,top:78,width:66,height:10},
-    fecharInfo: {left:84,top:3,width:12,height:9},
-    contador: {left:20,top:46,width:60,height:9}
+  // Copie estes dois blocos e substitua os correspondentes no config.js.
+// IMPORTANTE: mantenha principal.layout: "manual" para respeitar as posições editadas.
+hotspots: {
+  "confirm": {
+    "left": 15.23,
+    "top": 56.54,
+    "width": 19.62,
+    "height": 9.97
   },
-
+  "map": {
+    "left": 40.28,
+    "top": 56.11,
+    "width": 18.29,
+    "height": 10.5
+  },
+  "gift": {
+    "left": 65.14,
+    "top": 55.9,
+    "width": 19.24,
+    "height": 10.82
+  },
+  "dress": {
+    "left": 27.38,
+    "top": 68.97,
+    "width": 19.05,
+    "height": 10.29
+  },
+  "manual": {
+    "left": 53.38,
+    "top": 69.29,
+    "width": 19.24,
+    "height": 10.29
+  },
+  "info": {
+    "left": 43.81,
+    "top": 80.93,
+    "width": 12.38,
+    "height": 7.82
+  },
+  "album": {
+    "left": 38,
+    "top": 80,
+    "width": 24,
+    "height": 13.5
+  },
+  "pix": {
+    "left": 11.58,
+    "top": 76.47,
+    "width": 36.3,
+    "height": 5.5
+  },
+  "pix2": {
+    "left": 51.55,
+    "top": 76.72,
+    "width": 36.87,
+    "height": 5.93
+  },
+  "voltarManual": {
+    "left": 26.57,
+    "top": 87.46,
+    "width": 47.06,
+    "height": 4.43
+  },
+  "voltarDress": {
+    "left": 22.95,
+    "top": 88.86,
+    "width": 54.1,
+    "height": 5.61
+  },
+  "voltarPresentes": {
+    "left": 22.19,
+    "top": 86.72,
+    "width": 54.67,
+    "height": 5.72
+  },
+  "contatoInfo": {
+    "left": 37.83,
+    "top": 66.96,
+    "width": 57.11,
+    "height": 10
+  },
+  "fecharInfo": {
+    "left": 84,
+    "top": 3,
+    "width": 12,
+    "height": 9
+  },
+  "contador": {
+    "left": 20,
+    "top": 46,
+    "width": 60,
+    "height": 9
+  }
+},
   // 11. COMO APARECEM BOTÕES DENTRO DAS ARTES (Voltar/Pix/Contato)
   // Se a arte já tiver "Voltar" desenhado, deixe falso.
   botoesNasArtes: {
     mostrarVoltar: false,
     mostrarPix: false,
     mostrarContatoInfo: false,
-    mostrarFecharInfo: false
+    mostrarFecharInfo: true
   },
 
   // 12. VISUAL INDIVIDUAL DE CADA BOTÃO (NÃO DESATIVA O CLIQUE)
@@ -182,21 +258,21 @@ window.CONFIG = {
   // "utilitario" = botão simples visível (bom para "Voltar" e "Copiar Pix").
   // Você pode alterar cada valor AQUI ou pelo editor ?editor=1.
   aparenciaBotoes: {
-    confirm: "invisivel",
-    map: "invisivel",
-    gift: "invisivel",
-    dress: "invisivel",
-    manual: "invisivel",
-    album: "invisivel",
-    info: "invisivel",      // Sempre clicável
-    pix: "invisivel",
-    pix2: "invisivel",
-    voltarManual: "invisivel",
-    voltarDress: "invisivel",
-    voltarPresentes: "invisivel",
-    contatoInfo: "invisivel",
-    fecharInfo: "invisivel"
-  },
+  "confirm": "invisivel",
+  "map": "invisivel",
+  "gift": "invisivel",
+  "dress": "invisivel",
+  "manual": "invisivel",
+  "album": "invisivel",
+  "info": "invisivel",
+  "pix": "invisivel",
+  "pix2": "invisivel",
+  "voltarManual": "invisivel",
+  "voltarDress": "invisivel",
+  "voltarPresentes": "invisivel",
+  "contatoInfo": "invisivel",
+  "fecharInfo": "glass"
+},
 
   // 13. TEXTOS
   textos: {
