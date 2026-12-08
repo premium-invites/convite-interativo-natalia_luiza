@@ -41,6 +41,15 @@ window.CONFIG = {
   // false = confirmação tradicional por WhatsApp; true = formulário e lista Supabase.
   // Os dados do banco e a autorização da cliente são configurados separadamente
   // no Supabase (consulte documentacao/RSVP-INSTALACAO.md).
+  // Navegação v1.8.2: opções independentes, sem alterar RSVP ou álbum.
+  navegacao: {
+    abrirLinksNaMesmaAba: true,
+    pausarMusicaEmSegundoPlano: true,
+    retomarMusicaAoVoltar: true,
+    preservarEstadoDoConvite: true,
+    repetirAnimacaoAoVoltar: false
+  },
+
   confirmacao: {
     usarListaSupabase: false,  // TROQUE APENAS ESTE true/false PARA ALTERNAR O MODO
     eventoId: "cliente-exemplo-2027",  // deve corresponder a rsvp_eventos.evento_id
