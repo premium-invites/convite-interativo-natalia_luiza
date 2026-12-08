@@ -116,7 +116,7 @@
     <small class="editor-output-note">Cole os dois blocos gerados dentro de <b>window.CONFIG</b>, substituindo <b>hotspots</b> e <b>aparenciaBotoes</b>.</small>
     <textarea id="editOutput" rows="5" readonly placeholder="O código para o config.js aparecerá aqui..."></textarea>
   </section>
-  <script src="config.js"></script>
+  <script src="config.js?v=182"></script>
   <script src="rsvp.js"></script>
   <script>
   (()=>{'use strict';
@@ -169,7 +169,16 @@
     const pos=(el,key)=>{const p=places[key]||defaultPos[key];if(!p)return;for(const v of ['left','top','width','height'])el.style[v]=Number(p[v])+'%'};
     function applyPos(el,key,p){places[key]={left:Math.round(p.left*100)/100,top:Math.round(p.top*100)/100,width:Math.round(p.width*100)/100,height:Math.round(p.height*100)/100};pos(el,key)}
     function safeURL(url){if(typeof url!=='string'||!url.trim())return null;try{const u=new URL(url,location.href);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}}
-    function openURL(url){const safe=safeURL(url);if(!safe){toast('Link ainda não configurado no config.js');return}window.open(safe,'_blank','noopener,noreferrer')}
+    function openURL(url){
+      const safe=safeURL(url);if(!safe){toast('Link ainda não configurado no config.js');return}
+      saveNavigation();
+      if(nav.pausarMusicaEmSegundoPlano) suspendMusic();
+      // Navegar dentro da ação do usuário: não criar uma aba intermediária.
+      if(nav.abrirLinksNaMesmaAba) window.location.assign(safe);
+      else window.open(safe,'_blank','noopener,noreferrer');
+      // Se o app não abrir ou não houver evento de retorno, permitir retomada manual.
+      if(nav.pausarMusicaEmSegundoPlano) setTimeout(()=>{if(away&&!document.hidden&&musicWanted&&!manualMusicPause)promptMusic('🎵 Retomar música');},700);
+    }
     function openWhatsApp(data){const number=String(data?.numero||'').replace(/\D/g,'');if(number.length<10){toast('WhatsApp ainda não configurado no config.js');return}openURL('https://wa.me/'+number+'?text='+encodeURIComponent(data?.mensagem||''))}
     async function copyPix(configKey='pix'){const key=C[configKey]?.chave?.trim();if(!key){toast('Chave Pix não configurada');return}try{await navigator.clipboard.writeText(key);toast('Chave Pix copiada!')}catch{const t=document.createElement('textarea');t.value=key;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Chave Pix copiada!')}}
     function toast(message){let n=document.querySelector('.notice');if(n)n.remove();n=document.createElement('div');n.className='notice';n.textContent=message;stage.appendChild(n);setTimeout(()=>n.remove(),3000)}
@@ -181,6 +190,46 @@
     // O arquivo precisa corresponder à extensão real (.m4a AAC ou .mp3 MP3).
     const musicButton=q('#musicControl'),musicPrompt=q('#musicPrompt');
     let manualMusicPause=false,openingStarted=false;
+    const nav={abrirLinksNaMesmaAba:true,pausarMusicaEmSegundoPlano:true,retomarMusicaAoVoltar:true,preservarEstadoDoConvite:true,repetirAnimacaoAoVoltar:false,...C.navegacao};
+    const navKey='premium-invite-nav-v182:'+location.pathname;
+    let musicWanted=false,away=false,playSequence=0;
+    function saveNavigation(){
+      if(edit||!nav.preservarEstadoDoConvite)return;
+      const snapshot={path:location.pathname,screen:current==='videoScreen'?'principal':current,opened:openingStarted||current!=='carta',wanted:musicWanted&&!manualMusicPause,manual:manualMusicPause,time:Number.isFinite(music.currentTime)?music.currentTime:0};
+      try{history.replaceState({...history.state,premiumInvite:snapshot},'');}catch{}
+      try{sessionStorage.setItem(navKey,JSON.stringify(snapshot));}catch{}
+    }
+    function suspendMusic(){
+      if(edit||!nav.pausarMusicaEmSegundoPlano)return;
+      away=true;playSequence++;
+      music.pause();musicPrompt.classList.remove('show');syncMusicUI();
+    }
+    function resumeAfterReturn(){
+      if(edit||document.hidden||!away)return;
+      away=false;
+      if(!musicWanted||manualMusicPause)return;
+      if(nav.retomarMusicaAoVoltar)startMusic();
+      else promptMusic('🎵 Retomar música');
+    }
+    function restoreNavigation(){
+      if(edit||!nav.preservarEstadoDoConvite||nav.repetirAnimacaoAoVoltar)return false;
+      let saved=history.state?.premiumInvite;
+      if(!saved&&performance.getEntriesByType?.('navigation')[0]?.type==='back_forward'){
+        try{saved=JSON.parse(sessionStorage.getItem(navKey)||'null');}catch{}
+      }
+      if(!saved||saved.path!==location.pathname||!saved.opened)return false;
+      const permitted=['principal',...(flags.manual?['manual']:[]),...(flags.dresscode?['dresscode']:[]),...(flags.presentes?['presentes']:[])];
+      openingStarted=true;manualMusicPause=saved.manual===true;musicWanted=saved.wanted===true&&!manualMusicPause;
+      show(permitted.includes(saved.screen)?saved.screen:'principal');
+      const seek=()=>{if(Number.isFinite(saved.time)&&saved.time>=0&&Number.isFinite(music.duration)&&music.duration>0){try{music.currentTime=Math.min(saved.time,Math.max(0,music.duration-.05));}catch{}}};
+      if(music.readyState>=1)seek();else music.addEventListener('loadedmetadata',seek,{once:true});
+      if(musicWanted){away=true;resumeAfterReturn();}
+      return true;
+    }
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){saveNavigation();suspendMusic();}else resumeAfterReturn();});
+    window.addEventListener('pagehide',()=>{saveNavigation();suspendMusic();});
+    window.addEventListener('pageshow',resumeAfterReturn);
+    window.addEventListener('focus',resumeAfterReturn);
     function syncMusicUI(){
       audioEnabled=!music.paused&&!music.ended;
       musicButton.textContent=audioEnabled?'♫':'♪';
@@ -194,12 +243,15 @@
     }
     function startMusic(){
       if(!F.musica||!music.src||edit)return;
-      manualMusicPause=false;
+      manualMusicPause=false;musicWanted=true;away=false;
+      if(document.hidden&&nav.pausarMusicaEmSegundoPlano){away=true;return;}
+      const attempt=++playSequence;
       try{
         // Chamar play() já no clique. O tratamento da Promise é assíncrono,
         // mas NÃO bloqueia o vídeo nem muda a página do convite.
         const p=music.play();
-        if(p&&typeof p.then==='function')p.then(syncMusicUI).catch(err=>{
+        if(p&&typeof p.then==='function')p.then(()=>{if(attempt===playSequence)syncMusicUI();}).catch(err=>{
+          if(attempt!==playSequence||away||document.hidden||manualMusicPause)return;
           console.warn('Música não iniciou:',err);
           syncMusicUI();promptMusic();
         });
@@ -229,16 +281,16 @@
     musicPrompt.onclick=()=>startMusic();
     musicButton.onclick=()=>{
       if(music.paused)startMusic();
-      else{manualMusicPause=true;music.pause();musicPrompt.classList.remove('show');syncMusicUI()}
+      else{manualMusicPause=true;musicWanted=false;playSequence++;music.pause();musicPrompt.classList.remove('show');syncMusicUI();saveNavigation()}
     };
-    music.addEventListener('play',syncMusicUI);
+    music.addEventListener('play',()=>{if(manualMusicPause||(nav.pausarMusicaEmSegundoPlano&&(away||document.hidden))){music.pause();return;}syncMusicUI();});
     music.addEventListener('pause',()=>{
       syncMusicUI();
-      if(openingStarted&&!manualMusicPause)promptMusic();
+      if(musicWanted&&!manualMusicPause&&!away&&!document.hidden)promptMusic();
     });
     music.addEventListener('error',()=>{
       syncMusicUI();
-      if(openingStarted)promptMusic('🎵 Tentar ativar a música');
+      if(musicWanted&&!manualMusicPause&&!away&&!document.hidden)promptMusic('🎵 Tentar ativar a música');
       console.warn('Arquivo de música ausente ou incompatível. Verifique extensão e codec.');
     });
     q('#infoDismiss').onclick=()=>{if(!edit)closeInfo()};q('#infoScrim').addEventListener('click',e=>{if(e.target===q('#infoScrim'))closeInfo()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeInfo()});
@@ -282,7 +334,7 @@
     infoDismiss.addEventListener('click',e=>{if(edit)e.preventDefault()});
     function placeCountdown(){const t=document.createElement('div');t.className='area';t.dataset.key='contador';const c=document.createElement('div');c.className='countdown';t.append(c);main.append(t);pos(t,'contador');t.style.pointerEvents='none';if(C.contagem?.corTexto)c.style.color=C.contagem.corTexto;const deadline=new Date(C.dataEvento).getTime();function tick(){const ms=deadline-Date.now();if(!Number.isFinite(ms)){c.textContent='Data não configurada';return}if(ms<=0){c.textContent=C.contagem?.textoFinal||'A festa começou!';return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);c.textContent=`${d}d  ${String(h).padStart(2,'0')}h  ${String(m).padStart(2,'0')}m  ${String(s).padStart(2,'0')}s`}tick();setInterval(tick,1000)}
     if(flags.contagem)placeCountdown();
-    if(flags.carta)show('carta');else{show('principal');if(flags.musica&&music.src)promptMusic()}
+    if(!restoreNavigation()){if(flags.carta)show('carta');else{show('principal');if(flags.musica&&music.src)promptMusic()}}
     // EDITOR: posições e aparência separadas. Nada é salvo até copiar para o config.js.
     if(edit){
       document.body.classList.add('editor-on');q('#editorUI').classList.add('open');
